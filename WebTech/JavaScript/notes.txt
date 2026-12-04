@@ -1,0 +1,63 @@
+History of Javascript
+Brenden Eich
+1995
+mocha
+livescript
+Javascript
+ECMAscript
+
+
+# What is Javascript ?
+    JavaScript is a high-level, interpreted (JIT-compiled), dynamically typed, single-threaded,
+    multi-paradigm programming language used to build interactive web applications. It runs in browsers
+    and also on servers through environments like Node.js.
+    
+# javascript features
+    1. Ligthweight
+    2. Interprited (jit compiled)
+    3. Dynamically typed
+    4. Loosly typed (weakly)
+    5. Single threaded
+    6. Sychronous by deault, with asynchronous support (callbacks, promises, asynk/await)
+    7. prototype based
+    8. Object oriented
+    9. Scripting language
+    10. runs on both client(browser) and server(Node.js)
+
+# Another Defination for js
+    JavaScript is a lightweight, interpreted (JIT-compiled), dynamically typed,
+    loosely typed, prototype-based, object-oriented scripting language.
+    It is single-threaded and synchronous by default, but supports asynchronous
+    programming using callbacks, promises, and async/await.
+    It runs in the browser and on the server (Node.js).
+
+# What is Scripting Language?
+    A scripting language is a programming language that is interpreted at runtime
+    (line by line or via JIT) instead of being compiled into a separate executable
+    file beforehand. It is mainly used to automate tasks and add behavior
+    to existing applications.
+
+    Ex: JavaScript, Python, PHP
+
+# Key Points
+    1. Code is executed by an interpreter or runtime engine (no separate compile step)
+    2. Usually used to control or automate another application (e.g., a web browser)
+    3. Generally easy to learn and quick to write
+    4. Typically dynamically typed
+    5. Runs inside a host environment (browser, Node.js)
+
+# What is programming language ?
+
+    A programming language is a formal language with a set of rules (syntax) and instructions used
+    to write programs that tell a computer what to do. The code is translated by a compiler or interpreter
+    into machine code (0s and 1s) that the computer can execute.
+
+    1. Low-level----Machine language, Assembly
+    2. High-level-----JavaScript, Python, Java
+
+
+# Programming Language vs Scripting Language
+    1. Every scripting language is a programming language.
+    2. Not every programming language is a scripting language.
+    3. Scripting languages are usually interpreted and used to automate tasks.
+    4. Programming languages can be compiled or interpreted and are used to build complete applications.

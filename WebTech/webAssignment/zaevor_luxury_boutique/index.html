@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZAÉVOR — Maison of Exceptional Timepieces. A private world of extraordinary horology.">
+    <title>ZAÉVOR | Maison of Exceptional Timepieces</title>
+
+    <!-- Google Fonts: Cinzel, Cormorant Garamond and Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 01. Announcement Bar -->
+    <div class="announcement-bar">
+        <p>THE RARE. THE EXTRAORDINARY. <span>—</span> DISCOVER EXCEPTIONAL HOROLOGY</p>
+    </div>
+
+    <!-- 02. Premium Navigation -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="wordmark" href="#home" aria-label="ZAÉVOR home">ZAÉVOR<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#timepieces">Timepieces</a></li>
+                <li><a href="#maison">The Maison</a></li>
+                <li><a href="#craftsmanship">Craftsmanship</a></li>
+            </ul>
+
+            <a class="nav-contact" href="#contact">ENQUIRE <span>↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 03. Cinematic Hero Slider (Pure HTML5 & CSS3) -->
+        <section class="hero hero-slider" id="home" aria-label="ZAÉVOR Hero Showcase">
+            <div class="hero-slider-container">
+                <div class="hero-slider-track">
+                    <!-- Slide 1 -->
+                    <article class="hero-slide" aria-label="Slide 1 of 4: The Art of Exceptional Timepieces">
+                        <div class="hero-slide-media">
+                            <img src="/images/hero-watch-1.jpg" alt="Extraordinary diamond-encrusted luxury watch inspired by Jacob &amp; Co." class="hero-slide-img hero-slide-img-1" loading="eager">
+                            <div class="hero-slide-overlay"></div>
+                        </div>
+                        <div class="hero-slide-content container">
+                            <p class="hero-eyebrow">THE ART OF EXCEPTIONAL TIMEPIECES</p>
+                            <h1 class="hero-headline">BEYOND THE ORDINARY.</h1>
+                            <p class="hero-description">Discover extraordinary creations where precision meets unparalleled artistry.</p>
+                            <a class="hero-cta" href="#collections">EXPLORE COLLECTION</a>
+                        </div>
+                    </article>
+
+                    <!-- Slide 2 -->
+                    <article class="hero-slide" aria-label="Slide 2 of 4: A Legacy of Excellence">
+                        <div class="hero-slide-media">
+                            <img src="/images/hero-watch-2.jpg" alt="Elegant gold and mechanical complication watch inspired by Patek Philippe." class="hero-slide-img hero-slide-img-2" loading="lazy">
+                            <div class="hero-slide-overlay"></div>
+                        </div>
+                        <div class="hero-slide-content container">
+                            <p class="hero-eyebrow">A LEGACY OF EXCELLENCE</p>
+                            <h2 class="hero-headline">TIMELESS BY NATURE.</h2>
+                            <p class="hero-description">An expression of exceptional craftsmanship and enduring elegance.</p>
+                            <a class="hero-cta" href="#collections">DISCOVER MASTERPIECES</a>
+                        </div>
+                    </article>
+
+                    <!-- Slide 3 -->
+                    <article class="hero-slide" aria-label="Slide 3 of 4: The Rare. The Extraordinary.">
+                        <div class="hero-slide-media">
+                            <img src="/images/hero-watch-3.jpg" alt="Exquisite high-jewellery diamond watch inspired by Graff." class="hero-slide-img hero-slide-img-3" loading="lazy">
+                            <div class="hero-slide-overlay"></div>
+                        </div>
+                        <div class="hero-slide-content container">
+                            <p class="hero-eyebrow">THE RARE. THE EXTRAORDINARY.</p>
+                            <h2 class="hero-headline">WHERE TIME BECOMES ART.</h2>
+                            <p class="hero-description">Explore extraordinary creations adorned with the world's finest artistry.</p>
+                            <a class="hero-cta" href="#collections">VIEW HIGH JEWELLERY</a>
+                        </div>
+                    </article>
+
+                    <!-- Slide 4 -->
+                    <article class="hero-slide" aria-label="Slide 4 of 4: The Pursuit of Perfection">
+                        <div class="hero-slide-media">
+                            <img src="/images/hero-watch-4.jpg" alt="Sophisticated luxury sports watch inspired by Audemars Piguet." class="hero-slide-img hero-slide-img-4" loading="lazy">
+                            <div class="hero-slide-overlay"></div>
+                        </div>
+                        <div class="hero-slide-content container">
+                            <p class="hero-eyebrow">THE PURSUIT OF PERFECTION</p>
+                            <h2 class="hero-headline">DEFINED BY DISTINCTION.</h2>
+                            <p class="hero-description">For those who appreciate rarity beyond measure.</p>
+                            <a class="hero-cta" href="#collections">EXPLORE TIMEPIECES</a>
+                        </div>
+                    </article>
+
+                    <!-- Slide 1 Duplicate (seamless, gapless infinite CSS looping back to Slide 1) -->
+                    <article class="hero-slide hero-slide-duplicate" aria-hidden="true">
+                        <div class="hero-slide-media">
+                            <img src="/images/hero-watch-1.jpg" alt="" class="hero-slide-img hero-slide-img-1" loading="lazy">
+                            <div class="hero-slide-overlay"></div>
+                        </div>
+                        <div class="hero-slide-content container">
+                            <p class="hero-eyebrow">THE ART OF EXCEPTIONAL TIMEPIECES</p>
+                            <p class="hero-headline">BEYOND THE ORDINARY.</p>
+                            <p class="hero-description">Discover extraordinary creations where precision meets unparalleled artistry.</p>
+                            <a class="hero-cta" href="#collections" tabindex="-1">EXPLORE COLLECTION</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Fixed Editorial Location & Heritage Caption -->
+            <div class="hero-caption">
+                <span>AN EXPRESSION OF RARITY</span>
+                <span>GENEVA · PARIS · MAYFAIR</span>
+            </div>
+        </section>
+
+        <!-- 04. Featured Collections -->
+        <section class="section collections-section" id="collections">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">A WORLD OF DISTINCTION</p>
+                        <h2>Collections of <em>character.</em></h2>
+                    </div>
+                    <p class="section-intro">Each collection reveals a different expression of horological excellence.</p>
+                </div>
+
+                <div class="collection-grid">
+                    <a class="collection-card collection-large" href="#timepieces">
+                        <img src="https://cdn.shopify.com/s/files/1/0278/9723/3501/files/DSC02632_1.jpg?v=1749142999" alt="Audemars Piguet">
+                        <span class="card-index">01 / 06</span>
+                        <span class="collection-card-copy"><small>THE EXCEPTIONAL</small><strong>Masterpieces</strong></span>
+                    </a>
+
+                    <a class="collection-card" href="#timepieces">
+                        <img src="https://img.chrono24.com/images/uhren/49597398-lkkae8ocemif4rgu6ayju68h-ExtraLarge.jpg" alt="Rolex">
+                        <span class="card-index">02 / 06</span>
+                        <span class="collection-card-copy"><small>THE ART OF ADORNMENT</small><strong>Haute Joaillerie</strong></span>
+                    </a>
+
+                    <a class="collection-card" href="#timepieces">
+                        <img src="https://img.chrono24.com/images/uhren/36880825-cw3o5f91gy4a73ej6a70kfqz-ExtraLarge.jpg" alt="Patek Philippe">
+                        <span class="card-index">03 / 06</span>
+                        <span class="collection-card-copy"><small>MECHANICAL EXCELLENCE</small><strong>Grand Complications</strong></span>
+                    </a>
+
+                    <a class="collection-card" href="#timepieces">
+                        <img src="https://monochrome-watches.com/app/uploads/2023/03/Hands-On-Review-Tissot-PRX-Powermatic-80-Ice-Blue-Dial-T137.407.11.351.00-3.jpg" alt="tissot prx powermatic 80">
+                        <span class="card-index">04 / 06</span>
+                        <span class="collection-card-copy"><small>THE UNCONVENTIONAL</small><strong>Avant-Garde</strong></span>
+                    </a>
+
+                    <a class="collection-card" href="#timepieces">
+                        <img src="https://cdn-media.ethoswatches.com/media/catalog/product/cache/6e5de5bc3d185d8179cdc7258143f41a/o/m/omega-seamaster-210-32-44-51-01-002-multiple-2.jpg" alt="Omega">
+                        <span class="card-index">05 / 06</span>
+                        <span class="collection-card-copy"><small>ICONS OF WATCHMAKING</small><strong>Icons</strong></span>
+                    </a>
+
+                    <a class="collection-card collection-wide" href="#craftsmanship">
+                        <img src="https://www.watchgecko.com/cdn/shop/articles/banner-ciga-design-planet-earth-ii-ls_02f239b9-2294-477f-b1b3-794f0b875dea_1100x.jpg?v=1754986311" alt="CIGA Design Blue Planet Titanium">
+                        <span class="card-index">06 / 06</span>
+                        <span class="collection-card-copy"><small>MADE WITH INTENTION</small><strong>Exceptional Craftsmanship</strong></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Exceptional Timepieces -->
+        <section class="section timepieces-section" id="timepieces">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">OBJECTS OF DESIRE</p>
+                        <h2>Exceptional <em>timepieces.</em></h2>
+                    </div>
+                    <p class="section-intro">Rare creations selected for their significance, artistry and place in horological history.</p>
+                </div>
+
+                <div class="product-grid">
+                    <article class="product-card">
+                        <a class="product-image" href="#contact">
+                            <img src="https://www.thespeedjournal.com/wp-content/uploads/2020/12/bugatti-chiron-tourbillon-timepiece-limited-editions-04.jpg" alt="Luxury automatic wristwatch">
+                            <span class="product-number">01</span>
+                        </a>
+                        <p class="product-house">JACOB &amp; CO.</p>
+                        <h3>Extraordinary Horology</h3>
+                        <p class="product-note">A celebration of mechanical imagination.</p>
+                        <a class="text-link" href="#contact">ENQUIRE PRIVATELY <span>↗</span></a>
+                    </article>
+
+                    <article class="product-card">
+                        <a class="product-image" href="#contact">
+                            <img src="https://5.imimg.com/data5/ANDROID/Default/2021/5/JM/AO/JS/16516658/product-jpeg.jpg" alt="Classic steel luxury watch">
+                            <span class="product-number">02</span>
+                        </a>
+                        <p class="product-house">PATEK PHILIPPE</p>
+                        <h3>Grand Complications</h3>
+                        <p class="product-note">A legacy of precision and ingenuity.</p>
+                        <a class="text-link" href="#contact">ENQUIRE PRIVATELY <span>↗</span></a>
+                    </article>
+
+                    <article class="product-card">
+                        <a class="product-image" href="#contact">
+                            <img src="https://sothebys-com.brightspotcdn.com/a2/55/534662d9454891ca280bba67e90e/copy-of-copy-of-untitled-2026-04-27t121554.122.jpg" alt="Contemporary luxury wristwatch">
+                            <span class="product-number">03</span>
+                        </a>
+                        <p class="product-house">AUDEMARS PIGUET</p>
+                        <h3>Modern Icons</h3>
+                        <p class="product-note">Distinctive design with enduring presence.</p>
+                        <a class="text-link" href="#contact">ENQUIRE PRIVATELY <span>↗</span></a>
+                    </article>
+                </div>
+                <p class="disclaimer">Illustrative selection. Availability, provenance and specifications are subject to individual verification. ZAÉVOR does not claim affiliation with the maisons represented.</p>
+            </div>
+        </section>
+
+        <!-- 06. Featured Luxury Brands -->
+        <section class="brand-section">
+            <div class="container">
+                <p class="eyebrow">HOUSES OF DISTINCTION</p>
+                <div class="brand-list" aria-label="Selected watchmaking and jewellery houses">
+                    <span>AUDEMARS PIGUET</span>
+                    <span>JACOB &amp; CO.</span>
+                    <span>PATEK PHILIPPE</span>
+                    <span>ROLEX</span>
+                    <span>CIGA</span>
+                    <span>TISSOT</span>
+                    <span>OMEGA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07. Haute Horlogerie Editorial -->
+        <section class="editorial-section section">
+            <div class="editorial-image">
+                <img src="https://cdn-media.ethoswatches.com/media/catalog/product/cache/6e5de5bc3d185d8179cdc7258143f41a/j/a/jacob-co-epic-x-ex113-43-rd-aa-abrua-multiple-6.jpg" alt="Close-up of an elegant wristwatch">
+            </div>
+            <div class="editorial-copy">
+                <p class="eyebrow">THE LANGUAGE OF TIME</p>
+                <h2>Beyond the<br><em>ordinary.</em></h2>
+                <p>Some timepieces tell more than time. They embody generations of knowledge, extraordinary patience and the pursuit of perfection.</p>
+                <a class="text-link" href="#maison">DISCOVER OUR PERSPECTIVE <span>↗</span></a>
+            </div>
+        </section>
+
+        <!-- 08. The Art of Craftsmanship -->
+        <section class="section craftsmanship-section" id="craftsmanship">
+            <div class="container craftsmanship-layout">
+                <div class="craftsmanship-copy">
+                    <p class="eyebrow">THE HUMAN HAND, THE MASTERFUL EYE</p>
+                    <h2>The art of<br><em>craftsmanship.</em></h2>
+                    <p>Behind every exceptional creation lies a devotion to detail. From intricate complications to the finest finishing, true craftsmanship rewards a closer look.</p>
+                    <a class="text-link" href="#contact">EXPLORE THE DETAILS <span>↗</span></a>
+                </div>
+                <div class="craftsmanship-image">
+                    <img src="https://cdn.shopify.com/s/files/1/0717/7843/5314/files/0111.jpg?v=1790109754" alt="Detailed artisan workshop atmosphere">
+                </div>
+            </div>
+        </section>
+
+        <!-- 09. Exclusive Collection Showcase -->
+        <section class="exclusive-section">
+            <div class="exclusive-image"></div>
+            <div class="exclusive-overlay"><img src="/public/PbKyyDcpb5OiZof68tXk0ogGrs1rm78xAuImwNMuwNDY6klzSfZQJfZupPWKmYAdNQHkcN6lIkGF7zv9kvuz3k8lBFcpaJ4Q9jqOSuphtERsSyvNzJGv3e6L84qRLG2MX3vuS8KW_TqHAlN6ZNvB38Wn_rnTDkISLA0pLKMT96VdQN_LLxhzrUcmZ0XRAhaj.jpeg" alt=""></div>
+            <div class="exclusive-content container">
+                <p class="eyebrow">A PRIVATE SELECTION</p>
+                <h2>The rare.<br><em>Extraordinary.</em></h2>
+                <p>For those who seek the exceptional, beyond the expected.</p>
+                <a class="button-outline" href="#contact">REQUEST A PRIVATE ENQUIRY</a>
+            </div>
+        </section>
+
+        <!-- 10. Brand Philosophy -->
+        <section class="philosophy-section section" id="maison">
+            <div class="container philosophy-inner">
+                <p class="eyebrow">THE ZAÉVOR PHILOSOPHY</p>
+                <h2>Time is a <em>privilege.</em></h2>
+                <p class="philosophy-statement">We believe the most meaningful objects are never defined by time alone, but by the stories, skill and rarity they carry.</p>
+                <span class="signature">ZAÉVOR</span>
+                <p class="eyebrow">TIMELESS BY NATURE.</p>
+            </div>
+        </section>
+
+        <!-- 11. Newsletter Subscription -->
+        <section class="newsletter-section" id="contact">
+            <div class="container newsletter-inner">
+                <div>
+                    <p class="eyebrow">A LETTER FROM THE MAISON</p>
+                    <h2>Receive the <em>exceptional.</em></h2>
+                    <p>Occasional notes on remarkable timepieces, craftsmanship and the world of haute horlogerie.</p>
+                </div>
+                <form class="newsletter-form" action="#" method="get">
+                    <label for="email">YOUR EMAIL ADDRESS</label>
+                    <div class="email-row">
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        <button type="submit" aria-label="Submit email">SUBSCRIBE ↗</button>
+                    </div>
+                    <small>By subscribing, you agree to receive occasional editorial updates.</small>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 12. Premium Footer -->
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a class="wordmark" href="#home">ZAÉVOR<span>.</span></a>
+                <p>MAISON OF EXCEPTIONAL TIMEPIECES</p>
+                <span class="footer-tagline">Timeless by nature.</span>
+            </div>
+
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <a href="#collections">Collections</a>
+                <a href="#timepieces">Timepieces</a>
+                <a href="#craftsmanship">Craftsmanship</a>
+                <a href="#maison">The Maison</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>CONNECT</h3>
+                <a href="#contact">Private Enquiries</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact">Newsletter</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>THE MAISON</h3>
+                <p>Rarity. Precision.<br>Extraordinary craftsmanship.</p>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <span>© 2026 ZAÉVOR. CONCEPT WEBSITE.</span>
+            <span>INDEPENDENT LUXURY BOUTIQUE CONCEPT · NOT AN AUTHORIZED RETAILER CLAIM</span>
+            <a href="#home">BACK TO TOP ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>

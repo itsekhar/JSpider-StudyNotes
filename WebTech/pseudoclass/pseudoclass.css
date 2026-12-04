@@ -1,0 +1,21 @@
+.message::before{
+    content: "😾";
+}
+
+.message::after{
+    content: "💀";
+}
+p::first-line{
+    background-color: burlywood;
+}
+p::first-letter{
+    font-size: 50px;
+}
+p::selection{
+    background-color: black;
+    color: bisque;
+}
+::placeholder{
+    color: rgb(10, 10, 8);
+    padding-left: 30px;
+}

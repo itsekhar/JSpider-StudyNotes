@@ -1,0 +1,16 @@
+public class automorphicNum {
+    public static void main(String[] args) {
+        int n = 26;
+        System.out.println(isAutomorphic(n));
+    }
+
+    public static boolean isAutomorphic(int n) {
+        return isAutomorphic(n, n * n);
+    }
+
+    public static boolean isAutomorphic(int n, int sq) {
+        if (n==0) return true;
+        if (n % 10 != sq % 10)return false;
+        return isAutomorphic(n/10, sq/10);
+    }
+}

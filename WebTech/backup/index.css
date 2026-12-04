@@ -1,0 +1,104 @@
+/* types of selectors */
+/* 1. simple selectors
+2. combinator selectors
+3. pseudo class selectors
+4. pseudo element selectors */
+
+/* 1. simple selectors  */
+    /* 1. id selector  #
+    2. class selector  .
+    3. Tagname selector  h1
+    4. group selector  h1,h2,p
+    5. universal selector   *  */
+
+    /* 2. combinator selectors (relation) parent-child    siblings */
+
+ /* decendent selector  */
+    /* div p{
+        background-color: red;
+    } */
+
+    /* direct child selector  */
+
+    /* div>p{
+        background-color: yellow;
+    } */
+
+    /* adjacent sibling selector  */
+        /* div+p{
+            background-color: red;
+    } */
+
+    /* general sibling selector  */
+    /* div~p{
+        background-color: yellow;
+    } */
+
+
+    /* 3. pseudo class selectors  (based on the element state (:) ) */
+
+    /* h1{
+        background-color: gray;
+    } */
+    /* h1:hover{
+        background-color: red;
+    } */
+     /* h1:active{
+        background-color: red;
+     } */
+
+     /* li:first-child{
+        background-color: red;
+     } */
+     /* li:last-child{
+        background-color: yellow;
+     } */
+      /* li:nth-child(even){
+        background-color: blue;
+      }
+      li:nth-child(odd){
+        background-color: red;
+      } */
+
+      /* li:nth-child(5){
+        background-color: red;
+      } */
+
+      /* input:focus{
+        background-color: blueviolet;
+      } */
+
+      /* a:visited{
+        color: gray;
+      } */
+
+
+
+      /* 4. pseudo element selectors (::) */
+
+      p::selection{
+        background-color: pink;
+        color: red;
+      }
+      h1::first-line{
+        background-color: yellow;
+      }
+      h1::first-letter{
+        font-size: 90px;
+      }
+
+      h2::before{
+        content: "😍";
+      }
+      h2::after{
+        content: "❤️";
+      }
+
+
+
+      /* important for css
+      --> Box modeling
+      --> display
+      --> flex annd grid
+      --> selector (pseudo-class and pseudo-element)
+       */

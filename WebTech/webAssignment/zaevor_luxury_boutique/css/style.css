@@ -1,0 +1,1286 @@
+/* =========================================================
+   ZAÉVOR — MAISON OF EXCEPTIONAL TIMEPIECES
+   HTML5 + CSS3 only
+   ========================================================= */
+
+/* 1. DESIGN TOKENS */
+:root {
+    --obsidian: #0B0B0A;
+    --champagne: #C6A66B;
+    --ivory: #F1E9DB;
+    --charcoal: #25231F;
+    --bronze: #82765F;
+
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Montserrat", Arial, sans-serif;
+    --font-logo: "Cinzel", Georgia, serif;
+
+    --container-width: 1240px;
+    --section-space: 112px;
+
+    /* Hero Slider Tokens */
+    --hero-slider-duration: 20s;
+}
+
+/* 2. RESET AND GLOBAL RULES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(var(--container-width), calc(100% - 100px));
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: var(--section-space);
+}
+
+.eyebrow {
+    color: var(--champagne);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 500;
+}
+
+h2 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -1px;
+}
+
+h2 em,
+h1 em {
+    color: var(--champagne);
+    font-weight: 400;
+}
+
+/* 3. ANNOUNCEMENT BAR */
+.announcement-bar {
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 16px;
+    background: var(--charcoal);
+    color: var(--ivory);
+    text-align: center;
+}
+
+.announcement-bar p {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.announcement-bar span {
+    color: var(--champagne);
+    padding-inline: 8px;
+}
+
+/* 4. NAVIGATION */
+.site-header {
+    position: relative;
+    z-index: 5;
+    border-bottom: 1px solid rgba(198, 166, 107, 0.22);
+    background: var(--obsidian);
+}
+
+.navbar {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.wordmark {
+    flex-shrink: 0;
+    color: var(--ivory);
+    font-family: var(--font-logo);
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: 5px;
+}
+
+.wordmark span {
+    color: var(--champagne);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 3vw, 44px);
+    list-style: none;
+}
+
+.nav-links a,
+.nav-contact {
+    color: rgba(241, 233, 219, 0.78);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    transition: color 250ms ease;
+}
+
+.nav-links a:hover,
+.nav-contact:hover {
+    color: var(--champagne);
+}
+
+.nav-contact {
+    flex-shrink: 0;
+    color: var(--champagne);
+}
+
+.nav-contact span {
+    margin-left: 5px;
+}
+
+/* 5. ULTRA-LUXURY AUTOMATIC SLIDING HERO BANNER
+   Pure HTML5 + CSS3 — Zero JavaScript
+   ========================================================= */
+
+/* Hero Container:
+   - Full-width cinematic banner positioned directly below the ZAÉVOR navigation bar.
+   - overflow: hidden enforces clipping on the sliding track to eliminate horizontal scrolling.
+   - Standard desktop height is approximately 80vh (~640px to 900px) maintaining stable proportion.
+*/
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    min-height: 640px;
+    max-height: 900px;
+    overflow: hidden;
+    background: var(--obsidian);
+}
+
+.hero-slider-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Slider Track:
+   - Single continuous horizontal sliding track containing all 4 unique slides
+     plus a 5th slide (duplicate of Slide 1) for a seamless, gapless infinite loop.
+   - Total Track Width: 500% (5 slides × 100% viewport width each).
+   - Driven entirely by pure CSS @keyframes animation 'zaevorSlideTrack'.
+   - translate3d and will-change ensure GPU hardware acceleration without frame drops.
+   - Animation Duration: 20 seconds total cycle (~5 seconds per slide: 4s stationary + 1s slide).
+   - animation-timing-function: ease-in-out ensures smooth, luxurious horological transitions.
+*/
+.hero-slider-track {
+    display: flex;
+    width: 500%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    animation: zaevorSlideTrack var(--hero-slider-duration, 20s) ease-in-out infinite;
+}
+
+/* Slide Widths:
+   - Each slide occupies exactly 20% of the 500% track (20% of 500% = 100% viewport width).
+   - flex: 0 0 20% eliminates visible gaps between slides.
+   - Vertically centered editorial layout with generous horizontal container padding.
+*/
+.hero-slide {
+    position: relative;
+    flex: 0 0 20%;
+    width: 20%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--obsidian);
+}
+
+/* Slide Media: Full-width background luxury watch photography */
+.hero-slide-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero-slide-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.02);
+}
+
+/* Curated focal object-positions per horological theme */
+.hero-slide-img-1 {
+    object-position: center 48%;
+}
+
+.hero-slide-img-2 {
+    object-position: center 50%;
+}
+
+.hero-slide-img-3 {
+    object-position: center 48%;
+}
+
+.hero-slide-img-4 {
+    object-position: center 52%;
+}
+
+/* Dark Translucent Overlay:
+   - Deep obsidian gradient on the left guarantees pristine editorial text legibility.
+   - Softly dissipates toward the right to showcase the exquisite watch craftsmanship.
+*/
+.hero-slide-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        90deg,
+        rgba(11, 11, 10, 0.92) 0%,
+        rgba(11, 11, 10, 0.78) 40%,
+        rgba(11, 11, 10, 0.35) 72%,
+        rgba(11, 11, 10, 0.18) 100%
+    );
+}
+
+/* Slide Editorial Content: Left-aligned, vertically centered with generous padding */
+.hero-slide-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding-block: 80px;
+}
+
+/* Uppercase Champagne-Gold Eyebrow */
+.hero-eyebrow {
+    color: var(--champagne);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+/* Large Cormorant Garamond Editorial Headline */
+.hero-headline {
+    color: var(--ivory);
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6.2vw, 86px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    max-width: 740px;
+    margin-bottom: 24px;
+}
+
+/* Refined Supporting Description */
+.hero-description {
+    color: rgba(241, 233, 219, 0.78);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+    max-width: 440px;
+    margin-bottom: 34px;
+}
+
+/* Minimal Outlined Champagne-Gold CTA Button */
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    padding: 14px 28px;
+    border: 1px solid var(--champagne);
+    color: var(--champagne);
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, transform 250ms ease;
+}
+
+.hero-cta::after {
+    content: "↗";
+    font-size: 11px;
+    transition: transform 250ms ease;
+}
+
+.hero-cta:hover {
+    background-color: var(--champagne);
+    color: var(--obsidian);
+    border-color: var(--champagne);
+}
+
+.hero-cta:hover::after {
+    transform: translate(2px, -2px);
+}
+
+/* Fixed Bottom Heritage Caption Bar */
+.hero-caption {
+    position: absolute;
+    right: 50px;
+    bottom: 28px;
+    left: 50px;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(241, 233, 219, 0.65);
+    font-size: 8px;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* Supporting global link styles */
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    width: fit-content;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--bronze);
+    color: var(--champagne);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    transition: gap 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+
+.text-link:hover {
+    gap: 26px;
+    color: var(--ivory);
+    border-color: var(--champagne);
+}
+
+/* =========================================================
+   KEYFRAME POSITIONS & ANIMATION TIMING
+   - Total Duration: 20 seconds
+   - 4 Slides, each displayed for approximately 5 seconds
+   - 5 Track intervals (4 stationary holds of 4s + 4 transitions of 1s):
+     * 0% to 20% (4s): Hold on Slide 1 (translateX: 0%)
+     * 20% to 25% (1s): Slide transition 1 -> 2 (0% to -20%)
+     * 25% to 45% (4s): Hold on Slide 2 (translateX: -20%)
+     * 45% to 50% (1s): Slide transition 2 -> 3 (-20% to -40%)
+     * 50% to 70% (4s): Hold on Slide 3 (translateX: -40%)
+     * 70% to 75% (1s): Slide transition 3 -> 4 (-40% to -60%)
+     * 75% to 95% (4s): Hold on Slide 4 (translateX: -60%)
+     * 95% to 100% (1s): Slide transition 4 -> Slide 1 Duplicate (-60% to -80%)
+   - Seamless Infinite Loop:
+     At 100% (-80%), the track is positioned on Slide 1 Duplicate.
+     When the animation cycles back to 0% (0%), the track is on Slide 1.
+     Because Slide 1 Duplicate and Slide 1 share identical visuals, dimensions,
+     and text, this instant loop reset is 100% imperceptible to the human eye.
+     From 0% to 20%, Slide 1 remains stationary for its full 4s hold.
+   ========================================================= */
+@keyframes zaevorSlideTrack {
+    /* Slide 1: Hold (0s to 4s) */
+    0%, 20% {
+        transform: translate3d(0%, 0, 0);
+    }
+    /* Transition 1 -> 2 (4s to 5s) */
+    25%, 45% {
+        transform: translate3d(-20%, 0, 0);
+    }
+    /* Transition 2 -> 3 (9s to 10s) */
+    50%, 70% {
+        transform: translate3d(-40%, 0, 0);
+    }
+    /* Transition 3 -> 4 (14s to 15s) */
+    75%, 95% {
+        transform: translate3d(-60%, 0, 0);
+    }
+    /* Transition 4 -> Slide 1 Duplicate (19s to 20s) */
+    100% {
+        transform: translate3d(-80%, 0, 0);
+    }
+}
+
+/* Accessibility: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .hero-slider-track {
+        animation: none;
+    }
+}
+
+/* 6. SECTION HEADINGS */
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 48px;
+}
+
+.section-heading h2 {
+    margin-top: 13px;
+}
+
+.section-intro {
+    max-width: 310px;
+    color: rgba(241, 233, 219, 0.58);
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* 7. COLLECTIONS */
+.collections-section {
+    background: var(--obsidian);
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.collection-card {
+    position: relative;
+    min-height: 350px;
+    overflow: hidden;
+    background: var(--charcoal);
+}
+
+.collection-card::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(180deg, transparent 38%, rgba(11, 11, 10, 0.82) 100%);
+    transition: background 300ms ease;
+}
+
+.collection-card img {
+    position: absolute;
+    inset: 0;
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+
+.collection-card:hover img {
+    transform: scale(1.055);
+}
+
+.collection-large {
+    grid-column: span 2;
+}
+
+.collection-wide {
+    grid-column: span 2;
+}
+
+.card-index,
+.collection-card-copy {
+    position: absolute;
+    z-index: 1;
+}
+
+.card-index {
+    top: 20px;
+    left: 20px;
+    color: rgba(241, 233, 219, 0.78);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.collection-card-copy {
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.collection-card-copy small {
+    color: var(--champagne);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.collection-card-copy strong {
+    margin-top: 5px;
+    color: var(--ivory);
+    font-family: var(--font-display);
+    font-size: 31px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* 8. TIMEPIECES */
+.timepieces-section {
+    background: #11110F;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.product-image {
+    position: relative;
+    display: block;
+    height: 390px;
+    overflow: hidden;
+    background: var(--charcoal);
+}
+
+.product-image img {
+    transition: transform 600ms ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.04);
+}
+
+.product-number {
+    position: absolute;
+    top: 16px;
+    left: 17px;
+    color: var(--ivory);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.product-house {
+    margin-top: 23px;
+    color: var(--champagne);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.product-card h3 {
+    margin-top: 5px;
+    color: var(--ivory);
+    font-family: var(--font-display);
+    font-size: 29px;
+    line-height: 1.2;
+}
+
+.product-note {
+    margin: 8px 0 18px;
+    color: rgba(241, 233, 219, 0.58);
+    font-size: 10px;
+}
+
+.disclaimer {
+    margin-top: 36px;
+    color: var(--bronze);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+/* 9. BRAND STRIP */
+.brand-section {
+    padding-block: 58px;
+    border-top: 1px solid rgba(198, 166, 107, 0.18);
+    border-bottom: 1px solid rgba(198, 166, 107, 0.18);
+    background: var(--obsidian);
+    text-align: center;
+}
+
+.brand-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 30px;
+    color: rgba(241, 233, 219, 0.72);
+    font-family: var(--font-display);
+    font-size: clamp(14px, 1.8vw, 21px);
+    letter-spacing: 1.5px;
+}
+
+/* 10. EDITORIAL */
+.editorial-section {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 9%;
+    background: #11110F;
+}
+
+.editorial-image {
+    height: 570px;
+    overflow: hidden;
+}
+
+.editorial-copy {
+    max-width: 430px;
+    padding: 50px 50px 50px 0;
+}
+
+.editorial-copy h2,
+.craftsmanship-copy h2 {
+    margin-top: 18px;
+}
+
+.editorial-copy > p:not(.eyebrow),
+.craftsmanship-copy > p:not(.eyebrow) {
+    margin: 25px 0 30px;
+    color: rgba(241, 233, 219, 0.62);
+    font-size: 11px;
+    line-height: 2.2;
+}
+
+/* 11. CRAFTSMANSHIP */
+.craftsmanship-section {
+    background: var(--obsidian);
+}
+
+.craftsmanship-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 10%;
+}
+
+.craftsmanship-copy {
+    max-width: 420px;
+}
+
+.craftsmanship-image {
+    height: 480px;
+    overflow: hidden;
+}
+
+/* 12. EXCLUSIVE SHOWCASE */
+.exclusive-section {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--charcoal);
+}
+
+.exclusive-image,
+.exclusive-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.exclusive-image {
+    background-image: url("https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=2000&q=85");
+    background-position: center;
+    background-size: cover;
+}
+
+.exclusive-overlay {
+    background: linear-gradient(90deg, rgba(11, 11, 10, 0.94), rgba(11, 11, 10, 0.58) 55%, rgba(11, 11, 10, 0.18));
+}
+
+.exclusive-content {
+    position: relative;
+    z-index: 1;
+    padding-block: 100px;
+}
+
+.exclusive-content h2 {
+    margin-top: 18px;
+    font-size: clamp(56px, 7vw, 88px);
+}
+
+.exclusive-content > p:not(.eyebrow) {
+    margin: 20px 0 30px;
+    color: rgba(241, 233, 219, 0.72);
+    font-size: 11px;
+}
+
+.button-outline {
+    display: inline-block;
+    padding: 14px 22px;
+    border: 1px solid var(--champagne);
+    color: var(--ivory);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    transition: background 250ms ease, color 250ms ease;
+}
+
+.button-outline:hover {
+    background: var(--champagne);
+    color: var(--obsidian);
+}
+
+/* 13. PHILOSOPHY */
+.philosophy-section {
+    background: #11110F;
+    text-align: center;
+}
+
+.philosophy-inner {
+    max-width: 850px;
+}
+
+.philosophy-inner h2 {
+    margin-top: 22px;
+    font-size: clamp(52px, 7vw, 86px);
+}
+
+.philosophy-statement {
+    max-width: 610px;
+    margin: 28px auto 35px;
+    color: rgba(241, 233, 219, 0.68);
+    font-family: var(--font-display);
+    font-size: 25px;
+    line-height: 1.5;
+}
+
+.signature {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--champagne);
+    font-family: var(--font-logo);
+    font-size: 22px;
+    letter-spacing: 5px;
+}
+
+/* 14. NEWSLETTER */
+.newsletter-section {
+    padding-block: 75px;
+    border-top: 1px solid rgba(198, 166, 107, 0.18);
+    border-bottom: 1px solid rgba(198, 166, 107, 0.18);
+    background: var(--charcoal);
+}
+
+.newsletter-inner {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.newsletter-inner h2 {
+    margin-top: 12px;
+    font-size: 43px;
+}
+
+.newsletter-inner > div > p:last-child {
+    max-width: 440px;
+    margin-top: 12px;
+    color: rgba(241, 233, 219, 0.62);
+    font-size: 10px;
+}
+
+.newsletter-form label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--champagne);
+    font-size: 8px;
+    letter-spacing: 1.8px;
+}
+
+.email-row {
+    display: flex;
+    border-bottom: 1px solid var(--bronze);
+}
+
+.email-row input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ivory);
+    font-size: 10px;
+}
+
+.email-row input::placeholder {
+    color: rgba(241, 233, 219, 0.42);
+}
+
+.email-row button {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--champagne);
+    cursor: pointer;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.newsletter-form small {
+    display: block;
+    margin-top: 12px;
+    color: rgba(241, 233, 219, 0.42);
+    font-size: 8px;
+}
+
+/* 15. FOOTER */
+.site-footer {
+    padding-top: 75px;
+    background: var(--obsidian);
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 65px;
+}
+
+.footer-brand > p {
+    margin-top: 12px;
+    color: var(--bronze);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.footer-tagline {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--champagne);
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-style: italic;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+    color: var(--champagne);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.footer-column a,
+.footer-column p {
+    color: rgba(241, 233, 219, 0.58);
+    font-size: 9px;
+    line-height: 1.9;
+    transition: color 200ms ease;
+}
+
+.footer-column a:hover {
+    color: var(--champagne);
+}
+
+.footer-bottom {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(198, 166, 107, 0.18);
+    color: var(--bronze);
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom a {
+    color: var(--champagne);
+}
+
+/* 16. TABLET RESPONSIVENESS */
+@media (max-width: 900px) {
+    :root {
+        --section-space: 85px;
+    }
+
+    .container {
+        width: min(100% - 56px, var(--container-width));
+    }
+
+    .navbar {
+        min-height: 78px;
+        gap: 20px;
+    }
+
+    .wordmark {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a,
+    .nav-contact {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    /* Responsive Adjustments: Tablet Hero Banner (~80vh) */
+    .hero {
+        height: 80vh;
+        min-height: 560px;
+    }
+
+    .hero-slide-content {
+        padding-block: 60px;
+    }
+
+    .hero-headline {
+        font-size: clamp(38px, 6vw, 62px);
+        margin-bottom: 18px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        line-height: 1.8;
+        max-width: 400px;
+        margin-bottom: 28px;
+    }
+
+    .collection-card {
+        min-height: 290px;
+    }
+
+    .product-image {
+        height: 310px;
+    }
+
+    .editorial-section {
+        gap: 5%;
+    }
+
+    .editorial-image {
+        height: 480px;
+    }
+
+    .craftsmanship-layout {
+        gap: 6%;
+    }
+
+    .craftsmanship-image {
+        height: 400px;
+    }
+
+    .footer-main {
+        gap: 28px;
+    }
+}
+
+/* 17. MOBILE RESPONSIVENESS */
+@media (max-width: 650px) {
+    :root {
+        --section-space: 68px;
+    }
+
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .announcement-bar p {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .navbar {
+        min-height: 76px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-block: 15px;
+        gap: 12px;
+    }
+
+    .wordmark {
+        font-size: 22px;
+    }
+
+    .nav-contact {
+        margin-left: auto;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(198, 166, 107, 0.12);
+    }
+
+    .nav-links a {
+        font-size: 7px;
+        letter-spacing: 0.6px;
+    }
+
+    /* Responsive Adjustments: Mobile Hero Banner (~70-75vh) */
+    .hero {
+        height: 74vh;
+        min-height: 500px;
+        max-height: 640px;
+    }
+
+    .hero-slide {
+        align-items: center;
+    }
+
+    .hero-slide-img {
+        object-position: center 30%;
+    }
+
+    .hero-slide-img-1 {
+        object-position: center 35%;
+    }
+
+    .hero-slide-img-2 {
+        object-position: center 32%;
+    }
+
+    .hero-slide-img-3 {
+        object-position: center 30%;
+    }
+
+    .hero-slide-img-4 {
+        object-position: center 35%;
+    }
+
+    .hero-slide-overlay {
+        background: linear-gradient(
+            0deg,
+            rgba(11, 11, 10, 0.95) 0%,
+            rgba(11, 11, 10, 0.82) 48%,
+            rgba(11, 11, 10, 0.45) 80%,
+            rgba(11, 11, 10, 0.25) 100%
+        );
+    }
+
+    .hero-slide-content {
+        padding-block: 40px 60px;
+    }
+
+    .hero-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2.5px;
+        margin-bottom: 12px;
+    }
+
+    .hero-headline {
+        font-size: clamp(28px, 7.5vw, 42px);
+        letter-spacing: -0.5px;
+        line-height: 1.08;
+        max-width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .hero-description {
+        font-size: 11px;
+        line-height: 1.65;
+        max-width: 320px;
+        margin-bottom: 22px;
+    }
+
+    .hero-cta {
+        padding: 12px 22px;
+        font-size: 8px;
+        letter-spacing: 1.6px;
+    }
+
+    .hero-caption {
+        right: 20px;
+        bottom: 16px;
+        left: 20px;
+        font-size: 6px;
+        letter-spacing: 1.2px;
+    }
+
+    .section-heading {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .section-intro {
+        margin-top: 18px;
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .collection-card,
+    .collection-large,
+    .collection-wide {
+        min-height: 250px;
+        grid-column: span 1;
+    }
+
+    .collection-card-copy {
+        right: 12px;
+        bottom: 15px;
+        left: 12px;
+    }
+
+    .collection-card-copy strong {
+        font-size: 23px;
+    }
+
+    .collection-card-copy small {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .card-index {
+        top: 12px;
+        left: 12px;
+        font-size: 7px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .product-image {
+        height: 390px;
+    }
+
+    .brand-list {
+        justify-content: center;
+        gap: 22px 28px;
+    }
+
+    .editorial-section,
+    .craftsmanship-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .editorial-image {
+        height: 390px;
+    }
+
+    .editorial-copy {
+        padding: 0 20px;
+    }
+
+    .craftsmanship-copy {
+        max-width: none;
+    }
+
+    .craftsmanship-image {
+        height: 350px;
+    }
+
+    .exclusive-section {
+        min-height: 520px;
+    }
+
+    .exclusive-image {
+        background-position: 60% center;
+    }
+
+    .exclusive-content {
+        padding-block: 90px;
+    }
+
+    .philosophy-statement {
+        font-size: 21px;
+    }
+
+    .newsletter-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .newsletter-inner h2 {
+        font-size: 39px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 38px 25px;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+
+    .footer-bottom {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-block: 18px;
+        font-size: 7px;
+    }
+}
+
+/* 18. REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
